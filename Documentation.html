@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Assets Management System - Documentation</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            color: #000;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        h1 {
+            font-size: 20pt;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 20pt;
+            color: #1a365d;
+            page-break-after: always;
+            border-bottom: 2px solid #1a365d;
+            padding-bottom: 10pt;
+        }
+        
+        h2 {
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 24pt;
+            margin-bottom: 12pt;
+            color: #1a365d;
+            border-bottom: 1px solid #1a365d;
+            padding-bottom: 6pt;
+            page-break-after: avoid;
+        }
+        
+        h3 {
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 16pt;
+            margin-bottom: 8pt;
+            color: #2c5282;
+            page-break-after: avoid;
+        }
+        
+        h4 {
+            font-size: 11pt;
+            font-weight: bold;
+            margin-top: 12pt;
+            margin-bottom: 6pt;
+            color: #2c5282;
+        }
+        
+        p {
+            margin-bottom: 10pt;
+            text-align: justify;
+            orphans: 3;
+            widows: 3;
+        }
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12pt 0;
+            page-break-inside: avoid;
+        }
+        
+        th, td {
+            border: 1px solid #333;
+            padding: 6pt 8pt;
+            text-align: left;
+            font-size: 10pt;
+        }
+        
+        th {
+            background-color: #e0e0e0;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        ul, ol {
+            margin-left: 24pt;
+            margin-bottom: 10pt;
+        }
+        
+        li {
+            margin-bottom: 4pt;
+        }
+        
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 9pt;
+            background-color: #f4f4f4;
+            padding: 1pt 4pt;
+            border-radius: 2pt;
+        }
+        
+        hr {
+            border: none;
+            border-top: 1px solid #999;
+            margin: 20pt 0;
+            page-break-after: avoid;
+        }
+        
+        .page-break {
+            page-break-after: always;
+        }
+        
+        .no-break {
+            page-break-inside: avoid;
+        }
+        
+        /* Table of Contents styling */
+        .toc {
+            background-color: #f8f9fa;
+            padding: 15pt;
+            margin: 20pt 0;
+            border: 1px solid #ddd;
+        }
+        
+        .toc h2 {
+            margin-top: 0;
+            border-bottom: none;
+        }
+        
+        /* Print styles */
+        @media print {
+            body {
+                font-size: 10pt;
+            }
+            
+            h1 {
+                font-size: 18pt;
+            }
+            
+            h2 {
+                font-size: 13pt;
+            }
+            
+            .no-print {
+                display: none;
+            }
+        }
+        
+        /* Screen reading styles */
+        @media screen {
+            body {
+                background-color: #f0f0f0;
+                padding: 20pt;
+            }
+            
+            .container {
+                background-color: #fff;
+                max-width: 21cm;
+                margin: 0 auto;
+                padding: 2cm;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 ><b>Directorate of Cyber Security</b><br>IT Assets Management System (ITAMS) <br>Comprehensive Software Documentation</h1>
+
+
+
+<h2>1.1 System Description</h2>
+<p>The <b>IT Assets Management System (ITAMS)</b> is a comprehensive web-based application designed specifically for the Nepal Army to manage and track their IT infrastructure across all units and offices. This system provides a centralized platform for maintaining inventory of computers, routers, network devices, and mobile devices throughout the organization.</p>
+<h2>1.2 Purpose</h2>
+<p>The primary purpose of ITAMS is to:</p>
+<ul><li>Maintain a centralized database of all IT assets</li><li>Track the distribution of computers and devices across different Army units</li><li>Generate comprehensive reports for management decision-making</li><li>Enable unit-level IT asset management with centralized oversight</li><li>Support military rank-based user authentication and authorization</li></ul>
+<h2>1.3 Technology Stack</h2>
+<table class='table'><tr><th>Component</th><th>Technology</th></tr><tr><td>Server-side Scripting</td><td>PHP</td></tr><tr><td>Database</td><td>MySQL / MariaDB</td></tr><tr><td>Frontend Framework</td><td>Bootstrap 5</td></tr><tr><td>JavaScript Libraries</td><td>jQuery, DataTables, Chart.js</td></tr><tr><td>Excel Export</td><td>SheetJS (xlsx)</td></tr><tr><td>Authentication</td><td>Password hashing (bcrypt)</td></tr></table>
+<h2>1.4 Target Users</h2>
+<ul><li><b>Super Admin (Admin)</b>: IT department administrators who manage the entire system</li><li><b>Regular Users</b>: Unit-level officers and personnel responsible for managing their unit's IT assets</li><li><b>Management</b>: Senior officers who require reports and statistics</li></ul>
+<hr>
+<h1>2. Features and Functionality</h1>
+<h2>2.1 Authentication & Authorization</h2>
+<h3>User Registration</h3>
+<ul><li>Self-registration with personal details (Personal No., Name, Rank)</li><li>Unit/Office assignment during registration</li><li>Password security with bcrypt hashing</li><li>Admin approval required for account activation</li></ul>
+<h3>Login System</h3>
+<ul><li>Username/Password authentication</li><li>Session-based login management</li><li>Automatic redirect based on user role</li><li>Password reset functionality through profile page</li></ul>
+<h2>2.2 Dashboard Features</h2>
+<h3>Admin Dashboard</h3>
+<ul><li>Total users count</li><li>Total offices/units count</li><li>Total computers registered</li><li>Total routers/network devices registered</li><li>Total other devices registered</li><li>Units with details entered count</li><li>Recent users activity display</li><li>Users by office overview</li></ul>
+<h3>User Dashboard</h3>
+<ul><li>Unit-wise computer count</li><li>Unit-wise router count</li><li>Unit-wise other devices count</li><li>Quick access to device entry forms</li></ul>
+<h2>2.3 Device Management</h2>
+<h3>Computer Management</h3>
+<ul><li>Add new computer details</li><li>Edit existing computer information</li><li>Delete computer records</li><li>Fields tracked:</li><li>Computer Type (Desktop/Laptop)</li><li>Department</li><li>Device Owner</li><li>Operating System</li><li>Processor</li><li>RAM/Memory</li><li>System Type (32-bit/64-bit)</li><li>Computer Name</li><li>Domain/Workgroup</li><li>Activation Status</li><li>MAC Address</li><li>IP Address</li><li>Connection Type</li><li>Internet Services</li><li>Antivirus Software</li><li>Office Package</li><li>Internet Browsers</li><li>Other Software</li><li>Remarks</li></ul>
+<h3>Router/Network Device Management</h3>
+<ul><li>Add router/network device details</li><li>Edit router information</li><li>Delete router records</li><li>Fields tracked:</li><li>Device Location</li><li>Device Owner</li><li>Device Type</li><li>Media Type/Connection</li><li>ISP (Internet Service Provider)</li><li>Router MAC Address</li><li>Router IP Address</li><li>Remarks</li></ul>
+<h3>Other Devices Management</h3>
+<ul><li>Add mobile phones and other devices</li><li>Edit device information</li><li>Delete device records</li><li>Fields tracked:</li><li>Device Type</li><li>Company/Manufacturer</li><li>SIM Card Details</li><li>Model Number</li><li>Mobile Number</li><li>IMEI Number</li><li>MAC Address</li><li>Remarks</li></ul>
+<h2>2.4 Unit/Office Management</h2>
+<h3>Unit Details</h3>
+<ul><li>Office/District information</li><li>Physical address</li><li>Email address</li><li>Phone numbers</li><li>Focal officer details</li><li>Computer IP registration</li></ul>
+<h3>Admin Office Management</h3>
+<ul><li>Add new offices/units</li><li>Edit office information</li><li>Delete offices</li><li>View office status</li></ul>
+<h2>2.5 Reporting Features</h2>
+<h3>Unit-wise Reports</h3>
+<ul><li>Select specific unit</li><li>View unit details</li><li>Computer count per unit</li><li>Router count per unit</li><li>Other devices count per unit</li><li>Detailed device listings</li></ul>
+<h3>All Computers Report</h3>
+<ul><li>Filter by unit</li><li>Filter by operating system</li><li>Export to Excel functionality</li></ul>
+<h3>All Routers Report</h3>
+<ul><li>Filter by unit</li><li>Filter by device type</li><li>Filter by ISP</li><li>Export to Excel functionality</li></ul>
+<h3>All Devices Report</h3>
+<ul><li>Filter by unit</li><li>Filter by device type</li><li>Filter by company</li><li>Export to Excel functionality</li></ul>
+<h3>Computer Report</h3>
+<ul><li>Unit-wise computer listing</li><li>Export to Excel</li></ul>
+<h3>Other Devices Report</h3>
+<ul><li>Unit-wise devices listing</li><li>Export to Excel</li></ul>
+<h2>2.6 Unit Transfer</h2>
+<ul><li>Transfer all devices from one unit to another</li><li>Bulk transfer of computers, routers, and other devices</li><li>Maintains data integrity during transfer</li></ul>
+<h2>2.7 User Management (Admin)</h2>
+<ul><li>Add new users</li><li>Edit user details</li><li>Activate/Deactivate users</li><li>Delete users</li><li>Assign user types (Admin/Regular)</li><li>Assign units to users</li></ul>
+<h2>2.8 Profile Management</h2>
+<ul><li>View user profile information</li><li>Change password</li><li>View assigned rank and office</li></ul>
+<hr>
+<h1>3. User Roles</h1>
+<h2>3.1 Super Admin (Administrator)</h2>
+<p>The Super Admin has full access to all system features:</p>
+<table class='table'><tr><th>Feature</th><th>Access</th></tr><tr><td>Dashboard</td><td>Full statistics and overview</td></tr><tr><td>User Management</td><td>Add, edit, delete, activate/deactivate users</td></tr><tr><td>Office Management</td><td>Add, edit, delete offices</td></tr><tr><td>All Computers Report</td><td>View, filter, export all computers</td></tr><tr><td>All Routers Report</td><td>View, filter, export all routers</td></tr><tr><td>All Devices Report</td><td>View, filter, export all devices</td></tr><tr><td>Unit Reports</td><td>View detailed reports by unit</td></tr><tr><td>Unit Transfer</td><td>Transfer devices between units</td></tr><tr><td>User Guide</td><td>Access system documentation</td></tr></table>
+<h3>Accessing Admin Panel</h3>
+<ol><li>Login with admin credentials</li><li>Automatic redirect to admin dashboard</li><li>Access Admin Panel from navigation menu</li></ol>
+<h2>3.2 Regular User</h2>
+<p>Regular Users have limited access focused on their assigned unit:</p>
+<table class='table'><tr><th>Feature</th><th>Access</th></tr><tr><td>User Dashboard</td><td>Unit-specific statistics</td></tr><tr><td>Unit Details</td><td>Add/edit own unit information</td></tr><tr><td>Computer Entry</td><td>Add, edit, delete own unit's computers</td></tr><tr><td>Router Entry</td><td>Add, edit, delete own unit's routers</td></tr><tr><td>Other Devices</td><td>Add, edit, delete own unit's devices</td></tr><tr><td>Profile</td><td>View profile, change password</td></tr><tr><td>User Guide</td><td>Access system documentation</td></tr></table>
+<h3>Accessing User Dashboard</h3>
+<ol><li>Login with user credentials</li><li>Automatic redirect to user dashboard</li><li>View and manage only assigned unit's devices</li></ol>
+<hr>
+<h1>4. Database Structure</h1>
+<h2>4.1 Main Tables</h2>
+<h3>tbl_user (User Accounts)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>id</td><td>INT</td><td>Primary key, auto-increment</td></tr><tr><td>username</td><td>VARCHAR(100)</td><td>Unique username</td></tr><tr><td>password</td><td>VARCHAR(255)</td><td>Hashed password</td></tr><tr><td>user<i>full</i>name</td><td>VARCHAR(200)</td><td>Full name (English)</td></tr><tr><td>user<i>full</i>name_np</td><td>VARCHAR(200)</td><td>Full name (Nepali)</td></tr><tr><td>personal_no</td><td>VARCHAR(50)</td><td>Personal/Army number</td></tr><tr><td>unit_id</td><td>INT</td><td>Foreign key to defoffice</td></tr><tr><td>rank<i>code</td><td>INT</td><td>Foreign key to def</i>rank</td></tr><tr><td>user<i>type</i>id</td><td>INT</td><td>1=Admin, 2=Regular</td></tr><tr><td>is_active</td><td>CHAR(1)</td><td>Y=Active, N=Inactive</td></tr></table>
+<h3>tblcomputer (Computer Inventory)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>id</td><td>INT</td><td>Primary key, auto-increment</td></tr><tr><td>unitcode</td><td>INT</td><td>Foreign key to defoffice</td></tr><tr><td>computer_type</td><td>VARCHAR(50)</td><td>Desktop/Laptop</td></tr><tr><td>department</td><td>VARCHAR(100)</td><td>Department name</td></tr><tr><td>device_owner</td><td>VARCHAR(100)</td><td>Device owner name</td></tr><tr><td>os_edition</td><td>VARCHAR(100)</td><td>Operating System</td></tr><tr><td>processor</td><td>VARCHAR(100)</td><td>Processor type</td></tr><tr><td>device_memory</td><td>VARCHAR(50)</td><td>RAM size</td></tr><tr><td>systemtype</td><td>VARCHAR(50)</td><td>32-bit/64-bit</td></tr><tr><td>computername</td><td>VARCHAR(100)</td><td>Computer name</td></tr><tr><td>domain_workgroup</td><td>VARCHAR(100)</td><td>Domain/Workgroup</td></tr><tr><td>activation_status</td><td>VARCHAR(50)</td><td>Windows activation</td></tr><tr><td>mac</td><td>VARCHAR(50)</td><td>MAC address</td></tr><tr><td>ipv4</td><td>VARCHAR(50)</td><td>IP address</td></tr><tr><td>connection_type</td><td>VARCHAR(100)</td><td>Internet connection</td></tr><tr><td>services</td><td>VARCHAR(100)</td><td>Internet services</td></tr><tr><td>antivirus</td><td>VARCHAR(100)</td><td>Antivirus software</td></tr><tr><td>office_package</td><td>VARCHAR(100)</td><td>Office suite</td></tr><tr><td>internet_browser</td><td>TEXT</td><td>Installed browsers</td></tr><tr><td>other_software</td><td>TEXT</td><td>Other software</td></tr><tr><td>remarks</td><td>TEXT</td><td>Additional notes</td></tr></table>
+<h3>tblrouter (Router/Network Devices)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>id</td><td>INT</td><td>Primary key, auto-increment</td></tr><tr><td>unitcode</td><td>INT</td><td>Foreign key to defoffice</td></tr><tr><td>device_location</td><td>VARCHAR(100)</td><td>Location</td></tr><tr><td>device_owner</td><td>VARCHAR(100)</td><td>Device owner</td></tr><tr><td>device_type</td><td>VARCHAR(100)</td><td>Router type</td></tr><tr><td>media_type</td><td>VARCHAR(100)</td><td>Connection type</td></tr><tr><td>isp</td><td>VARCHAR(100)</td><td>Internet Service Provider</td></tr><tr><td>router_mac</td><td>VARCHAR(50)</td><td>MAC address</td></tr><tr><td>router_ipv4</td><td>VARCHAR(50)</td><td>IP address</td></tr><tr><td>remarks</td><td>TEXT</td><td>Additional notes</td></tr></table>
+<h3>tblotherdevices (Mobile/Other Devices)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>devid</td><td>INT</td><td>Primary key, auto-increment</td></tr><tr><td>unitcode</td><td>INT</td><td>Foreign key to defoffice</td></tr><tr><td>devtype</td><td>VARCHAR(100)</td><td>Device type</td></tr><tr><td>devcompname</td><td>VARCHAR(100)</td><td>Company/Brand</td></tr><tr><td>devsim1</td><td>VARCHAR(50)</td><td>SIM 1 number</td></tr><tr><td>devsim2</td><td>VARCHAR(50)</td><td>SIM 2 number</td></tr><tr><td>devmodelno</td><td>VARCHAR(100)</td><td>Model number</td></tr><tr><td>devmobno1</td><td>VARCHAR(50)</td><td>Mobile number 1</td></tr><tr><td>devmobno2</td><td>VARCHAR(50)</td><td>Mobile number 2</td></tr><tr><td>devimei1</td><td>VARCHAR(50)</td><td>IMEI 1</td></tr><tr><td>devimei2</td><td>VARCHAR(50)</td><td>IMEI 2</td></tr><tr><td>devmac</td><td>VARCHAR(50)</td><td>MAC address</td></tr><tr><td>devremarks</td><td>TEXT</td><td>Additional notes</td></tr></table>
+<h3>tblunitdetail (Unit Details)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>id</td><td>INT</td><td>Primary key, auto-increment</td></tr><tr><td>unitcode</td><td>INT</td><td>Foreign key to defoffice</td></tr><tr><td>unitdistrict</td><td>INT</td><td>Foreign key to defdistrict</td></tr><tr><td>unit_address</td><td>VARCHAR(200)</td><td>Physical address</td></tr><tr><td>emailid</td><td>VARCHAR(100)</td><td>Email address</td></tr><tr><td>phoneno</td><td>VARCHAR(50)</td><td>Phone number</td></tr><tr><td>focalofficer</td><td>VARCHAR(100)</td><td>Focal officer name</td></tr><tr><td>mobileno</td><td>VARCHAR(50)</td><td>Mobile number</td></tr><tr><td>computerip</td><td>VARCHAR(50)</td><td>Computer IP</td></tr></table>
+<h2>4.2 Reference Tables</h2>
+<h3>defoffice (Offices/Units)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>OFFCODE</td><td>INT</td><td>Primary key</td></tr><tr><td>OFFICENAME</td><td>VARCHAR(200)</td><td>Office name (English)</td></tr><tr><td>OFFICENEP</td><td>VARCHAR(200)</td><td>Office name (Nepali)</td></tr><tr><td>OFFICE_UNICODE</td><td>VARCHAR(200)</td><td>Unicode name</td></tr><tr><td>PHANT</td><td>INT</td><td>Phone number</td></tr><tr><td>STATUS</td><td>INT</td><td>Status (0/1)</td></tr><tr><td>ADDRESS</td><td>VARCHAR(200)</td><td>Address</td></tr><tr><td>DISTRICTID</td><td>INT</td><td>District ID</td></tr><tr><td>PHONE</td><td>VARCHAR(50)</td><td>Phone</td></tr><tr><td>EMAIL</td><td>VARCHAR(100)</td><td>Email</td></tr><tr><td>PARENT</td><td>INT</td><td>Parent office</td></tr></table>
+<h3>def_rank (Military Ranks)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>rank_code</td><td>INT</td><td>Primary key</td></tr><tr><td>rank_name</td><td>VARCHAR(50)</td><td>Rank name</td></tr><tr><td>rank_unicode</td><td>VARCHAR(50)</td><td>Rank in Nepali</td></tr></table>
+<h3>defdepartment (Departments)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>deptid</td><td>INT</td><td>Primary key</td></tr><tr><td>deptname</td><td>VARCHAR(100)</td><td>Department name</td></tr></table>
+<h3>defosedition (Operating Systems)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>osid</td><td>INT</td><td>Primary key</td></tr><tr><td>osedition</td><td>VARCHAR(100)</td><td>OS name</td></tr></table>
+<h3>deflocations (Locations)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>locid</td><td>INT</td><td>Primary key</td></tr><tr><td>locname</td><td>VARCHAR(100)</td><td>Location name</td></tr></table>
+<h3>defantivirus (Antivirus Software)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>avid</td><td>INT</td><td>Primary key</td></tr><tr><td>avname</td><td>VARCHAR(100)</td><td>Antivirus name</td></tr></table>
+<h3>defbrowser (Web Browsers)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>browserid</td><td>INT</td><td>Primary key</td></tr><tr><td>browsername</td><td>VARCHAR(100)</td><td>Browser name</td></tr></table>
+<h3>defconntype (Connection Types)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>conntypeid</td><td>INT</td><td>Primary key</td></tr><tr><td>conntypename</td><td>VARCHAR(100)</td><td>Connection type</td></tr></table>
+<h3>defservices (Internet Services)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>servicesid</td><td>INT</td><td>Primary key</td></tr><tr><td>servicesname</td><td>VARCHAR(100)</td><td>Service name</td></tr></table>
+<h3>defofficepkg (Office Packages)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>offpkgid</td><td>INT</td><td>Primary key</td></tr><tr><td>offpkgname</td><td>VARCHAR(100)</td><td>Package name</td></tr></table>
+<h3>defdistrict (Districts)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>districtid</td><td>INT</td><td>Primary key</td></tr><tr><td>distname</td><td>VARCHAR(100)</td><td>District name</td></tr></table>
+<h3>defcompany (Device Companies)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>companyid</td><td>INT</td><td>Primary key</td></tr><tr><td>companyname</td><td>VARCHAR(100)</td><td>Company name</td></tr></table>
+<h3>defdevtype (Device Types)</h3>
+<table class='table'><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>devtypeid</td><td>INT</td><td>Primary key</td></tr><tr><td>devtypename</td><td>VARCHAR(100)</td><td>Device type</td></tr></table>
+<hr>
+<h1>5. File/Folder Structure</h1>
+<h2>5.1 Root Directory Structure</h2>
+<p><code>`</code></p>
+<p>assect/</p>
+<p>├── index.php                  # Main entry point</p>
+<p>├── login.php                  # Login page</p>
+<p>├── register.php               # User registration page</p>
+<p>├── logout.php                 # Logout handler</p>
+<p>├── config.php                 # Database configuration</p>
+<p>├── header.php                 # Common header</p>
+<p>├── footer.php                 # Common footer</p>
+<p>├── navbar.php                 # Navigation menu</p>
+<p>├── profile.php                # User profile page</p>
+<p>├── home.php                   # Unit details entry form</p>
+<p>├── user_guide.php             # In-app user guide</p>
+<p>├── user_dashboard.php         # Regular user dashboard</p>
+<p>├── 404.php                    # Error page</p>
+<p>├── favicon.ico                # Website icon</p>
+<p>├── robots.txt                 # Robots.txt</p>
+<p>├── reset.css                  # CSS reset</p>
+<p>├── style.css                  # Main stylesheet</p>
+<p>├── table.css                  # Table styles</p>
+<p>├── d2db_itassets.sql          # Database schema and data</p>
+<p>├── IT Assets Management Form.xlsx  # Excel import template</p>
+<p>│</p>
+<p>├── admin/                     # Admin panel pages</p>
+<p>│   ├── dashboard.php          # Admin dashboard</p>
+<p>│   ├── all_computers.php      # All computers report</p>
+<p>│   ├── all_routers.php        # All routers report</p>
+<p>│   ├── all_devices.php       # All other devices report</p>
+<p>│   ├── user_management.php    # User management</p>
+<p>│   ├── edit_user.php          # Edit user</p>
+<p>│   ├── defoffice.php          # Office management</p>
+<p>│   ├── unit_report.php        # Unit-wise reports</p>
+<p>│   └── unit_transfer.php      # Transfer devices</p>
+<p>│</p>
+<p>├── css/                       # CSS libraries</p>
+<p>│   ├── dataTables.bootstrap5.min.css</p>
+<p>│   ├── bootstrap.min.css (CDN)</p>
+<p>│   └── font-awesome.min.css (CDN)</p>
+<p>│</p>
+<p>├── js/                        # JavaScript libraries</p>
+<p>│   ├── jquery-2.1.4.min.js</p>
+<p>│   ├── jquery.dataTables.min.js</p>
+<p>│   └── dataTables.bootstrap5.min.js</p>
+<p>│</p>
+<p>├── images/                    # Image assets</p>
+<p>│   ├── army_logo.png</p>
+<p>│   ├── ams.png</p>
+<p>│   ├── admin.png</p>
+<p>│   ├── pass.png</p>
+<p>│   └── ...</p>
+<p>│</p>
+<p>├── error/                     # Error pages</p>
+<p>│   ├── 400.html</p>
+<p>│   ├── 401.html</p>
+<p>│   ├── 403.html</p>
+<p>│   ├── 404.html</p>
+<p>│   ├── 405.html</p>
+<p>│   ├── 500.html</p>
+<p>│   ├── 502.html</p>
+<p>│   └── 503.html</p>
+<p>│</p>
+<p>└── stats/                     # Website statistics</p>
+<p>└── (AWStats files)</p>
+<p><code>`</code></p>
+<h2>5.2 Key File Descriptions</h2>
+<h3>Core Files</h3>
+<table class='table'><tr><th>File</th><th>Description</th></tr><tr><td>index.php</td><td>Main router - loads pages based on URL parameter</td></tr><tr><td>config.php</td><td>Database connection and helper functions</td></tr><tr><td>header.php</td><td>HTML head, CSS includes, navigation</td></tr><tr><td>navbar.php</td><td>Dynamic menu based on user role</td></tr></table>
+<h3>Authentication Files</h3>
+<table class='table'><tr><th>File</th><th>Description</th></tr><tr><td>login.php</td><td>User login form and authentication</td></tr><tr><td>register.php</td><td>New user registration form</td></tr><tr><td>logout.php</td><td>Session destruction and redirect</td></tr></table>
+<h3>User Pages</h3>
+<table class='table'><tr><th>File</th><th>Description</th></tr><tr><td>user_dashboard.php</td><td>Regular user dashboard with unit stats</td></tr><tr><td>home.php</td><td>Unit details entry/edit form</td></tr><tr><td>comp_detail.php</td><td>Computer inventory management</td></tr><tr><td>device_detail.php</td><td>Router/network device management</td></tr><tr><td>other_devices.php</td><td>Mobile/other device management</td></tr><tr><td>profile.php</td><td>User profile view and password change</td></tr></table>
+<h3>Admin Pages</h3>
+<table class='table'><tr><th>File</th><th>Description</th></tr><tr><td>admin/dashboard.php</td><td>System-wide statistics</td></tr><tr><td>admin/all_computers.php</td><td>All computers with filters</td></tr><tr><td>admin/all_routers.php</td><td>All routers with filters</td></tr><tr><td>admin/all_devices.php</td><td>All devices with filters</td></tr><tr><td>admin/user_management.php</td><td>User CRUD operations</td></tr><tr><td>admin/edit_user.php</td><td>Edit user details</td></tr><tr><td>admin/defoffice.php</td><td>Office/unit management</td></tr><tr><td>admin/unit_report.php</td><td>Unit-wise detailed reports</td></tr><tr><td>admin/unit_transfer.php</td><td>Transfer devices between units</td></tr></table>
+<hr>
+<h1>6. Installation/Setup Instructions</h1>
+<h2>6.1 System Requirements</h2>
+<h3>Hardware Requirements</h3>
+<ul><li>Web server (Apache/Nginx/IIS)</li><li>Minimum 2GB RAM</li><li>5GB disk space</li><li>Network connectivity</li></ul>
+<h3>Software Requirements</h3>
+<ul><li>PHP 7.4 or higher</li><li>MySQL 5.7 or MariaDB 10.4 or higher</li><li>Web browser (Chrome, Firefox, Edge, Safari)</li><li>Microsoft Excel (for export features)</li></ul>
+<h2>6.2 Installation Steps</h2>
+<h3>Step 1: Web Server Setup</h3>
+<ol><li>Install XAMPP, WAMP, or LAMP stack</li><li>Ensure PHP and MySQL services are running</li><li>Note the MySQL credentials (default: root/empty password)</li></ol>
+<h3>Step 2: Database Setup</h3>
+<ol><li>Open phpMyAdmin (http://localhost/phpmyadmin)</li><li>Create a new database named: <code>c2db_itassets</code></li><li>Select the database and click "Import"</li><li>Choose the file <code>d2db_itassets.sql</code></li><li>Click "Go" to import the schema and initial data</li></ol>
+<h3>Step 3: Application Files</h3>
+<ol><li>Copy all files to your web server directory:</li></ol>
+<ul><li>For XAMPP: <code>C:\xampp\htdocs\assect\</code></li><li>For WAMP: <code>C:\wamp64\www\assect\</code></li><li>For Linux: <code>/var/www/html/assect/</code></li></ul>
+<h3>Step 4: Database Configuration</h3>
+<ol><li>Open <code>config.php</code> in a text editor</li><li>Modify the following settings if needed:</li></ol>
+<p><code>`</code>php</p>
+<p>$dbhost = "localhost";    // Database host</p>
+<p>$dbuser = "root";         // Database username</p>
+<p>$dbpass = "";             // Database password</p>
+<p>$dbname = "c2db_itassets"; // Database name</p>
+<p><code>`</code></p>
+<h3>Step 5: First Login</h3>
+<ol><li>Open browser and navigate to: <code>http://localhost/assect/</code></li><li>Login with default admin credentials (to be provided by system admin)</li><li>Change default password after first login</li></ol>
+<h2>6.3 Post-Installation Setup</h2>
+<h3>Creating First Admin User</h3>
+<ol><li>Register a new user through registration page</li><li>Access phpMyAdmin</li><li>Find the user in <code>tbl_user</code> table</li><li>Change <code>user<i>type</i>id</code> to <code>1</code> for admin access</li><li>Set <code>is_active</code> to <code>Y</code></li></ol>
+<h3>Configuring Offices/Units</h3>
+<ol><li>Login as admin</li><li>Navigate to Admin Panel > Office Management</li><li>Add or verify offices/units exist</li><li>Ensure all required units are listed</li></ol>
+<hr>
+<h1>7. User Guide</h1>
+<h2>7.1 Login Page (login.php)</h2>
+<h3>Access</h3>
+<ul><li>URL: <code>http://localhost/assect/login.php</code></li><li>Also accessible from homepage</li></ul>
+<h3>Features</h3>
+<ul><li>Username field</li><li>Password field</li><li>Login button</li><li>Link to registration page</li></ul>
+<h3>Steps to Login</h3>
+<ol><li>Enter your username in the username field</li><li>Enter your password in the password field</li><li>Click "Login" button</li><li>If credentials are correct, you will be redirected to:</li></ol>
+<ul><li>Admin Dashboard (for admin users)</li><li>User Dashboard (for regular users)</li></ul>
+<ol><li>If credentials are invalid, an error message will be displayed</li></ol>
+<h3>Troubleshooting Login Issues</h3>
+<ul><li><b>Invalid username/password</b>: Verify your credentials</li><li><b>Account not active</b>: Contact system admin for approval</li><li><b>Session expired</b>: Log in again</li></ul>
+<h2>7.2 Registration Page (register.php)</h2>
+<h3>Access</h3>
+<ul><li>URL: <code>http://localhost/assect/register.php</code></li><li>Link available on login page</li></ul>
+<h3>Required Fields</h3>
+<ul><li>Username / Personal No.</li><li>Password</li><li>Confirm Password</li><li>Full Name (English)</li><li>Full Name (Nepali)</li><li>Unit/Office</li><li>Rank</li></ul>
+<h3>Registration Steps</h3>
+<ol><li>Fill in all required fields</li><li>Ensure password is at least 6 characters</li><li>Select your unit/office from dropdown</li><li>Select your rank</li><li>Click "Register"</li><li>Wait for admin approval before logging in</li></ol>
+<h3>Important Notes</h3>
+<ul><li>Username must be unique</li><li>Password requires minimum 6 characters</li><li>Admin must activate account before first login</li></ul>
+<h2>7.3 Admin Dashboard (admin/dashboard.php)</h2>
+<h3>Access</h3>
+<ul><li>Automatic redirect after admin login</li><li>Menu: Admin Panel > Dashboard</li></ul>
+<h3>Features</h3>
+<ul><li><b>Statistics Cards</b>: View counts for:</li><li>Total Users</li><li>Total Offices</li><li>Total Computers</li><li>Total Routers</li><li>Total Other Devices</li><li>Units with Details</li><li><b>Recent Users Table</b>: Shows latest registered users</li><li><b>All Users Table</b>: Complete user list with office information</li></ul>
+<h3>Navigation</h3>
+<ul><li>Use sidebar menu to access different admin functions</li><li>Click on statistics cards for detailed views</li></ul>
+<h2>7.4 All Computers Report (admin/all_computers.php)</h2>
+<h3>Access</h3>
+<ul><li>Menu: Admin Panel > All Computers</li></ul>
+<h3>Features</h3>
+<ul><li>Searchable and sortable table</li><li>Filters:</li><li>Filter by Unit/Office</li><li>Filter by Operating System</li><li>Export to Excel button</li></ul>
+<h3>Viewing Details</h3>
+<ol><li>Click on column headers to sort</li><li>Use search box to find specific computers</li><li>Use filters to narrow down results</li><li>Click Export to Excel for offline use</li></ol>
+<h2>7.5 All Routers Report (admin/all_routers.php)</h2>
+<h3>Access</h3>
+<ul><li>Menu: Admin Panel > All Routers</li></ul>
+<h3>Features</h3>
+<ul><li>Searchable and sortable table</li><li>Filters:</li><li>Filter by Unit/Office</li><li>Filter by Device Type</li><li>Filter by ISP</li><li>Export to Excel button</li></ul>
+<h2>7.6 All Other Devices Report (admin/all_devices.php)</h2>
+<h3>Access</h3>
+<ul><li>Menu: Admin Panel > All Other Devices</li></ul>
+<h3>Features</h3>
+<ul><li>Searchable and sortable table</li><li>Filters:</li><li>Filter by Unit/Office</li><li>Filter by Device Type</li><li>Filter by Company</li><li>Export to Excel button</li></ul>
+<h2>7.7 User Management (admin/user_management.php)</h2>
+<h3>Access</h3>
+<ul><li>Menu: Admin Panel > User Management</li></ul>
+<h3>Features</h3>
+<ul><li><b>Add User Form</b>: Create new user accounts</li><li><b>User Table</b>: View all users with:</li><li>Username</li><li>Full Name</li><li>Personal No.</li><li>Office</li><li>User Type</li><li>Status (Active/Inactive)</li><li><b>Actions</b>:</li><li>Edit user</li><li>Activate/Deactivate user</li><li>Delete user</li></ul>
+<h3>Adding a New User</h3>
+<ol><li>Fill in the form on the right side</li><li>Enter username, password, full name</li><li>Enter personal number</li><li>Select unit/office</li><li>Select user type (Admin/Regular)</li><li>Click "Add User"</li></ol>
+<h3>Managing Users</h3>
+<ul><li><b>Edit</b>: Click edit icon to modify user details</li><li><b>Activate/Deactivate</b>: Click toggle icon to change status</li><li><b>Delete</b>: Click delete icon (cannot delete own account)</li></ul>
+<h2>7.8 Office Management (admin/defoffice.php)</h2>
+<h3>Access</h3>
+<ul><li>Menu: Admin Panel > Office Management</li></ul>
+<h3>Features</h3>
+<ul><li>Add new offices/units</li><li>Edit office details</li><li>Delete offices</li><li>View office list</li></ul>
+<h3>Adding Office</h3>
+<ol><li>Click "Add New Office" button</li><li>Fill in office details:</li></ol>
+<ul><li>Office Name (English)</li><li>Office Name (Nepali/Unicode)</li><li>Address</li><li>Phone</li></ul>
+<ol><li>Click "Save"</li></ol>
+<h2>7.9 Unit Reports (admin/unit_report.php)</h2>
+<h3>Access</h3>
+<ul><li>Menu: Admin Panel > Unit Reports</li></ul>
+<h3>Features</h3>
+<ul><li>Select unit from dropdown</li><li>View unit details</li><li>View device counts:</li><li>Computer count</li><li>Router count</li><li>Other devices count</li><li>View detailed device lists</li></ul>
+<h3>Generating Report</h3>
+<ol><li>Select unit from dropdown</li><li>Click "View Report"</li><li>View comprehensive unit information</li><li>Expand sections to see device details</li></ol>
+<h2>7.10 Unit Transfer (admin/unit_transfer.php)</h2>
+<h3>Access</h3>
+<ul><li>Menu: Admin Panel > Unit Transfer</li></ul>
+<h3>Purpose</h3>
+<p>Transfer all devices from one unit to another (e.g., when a unit is reorganized)</p>
+<h3>Steps</h3>
+<ol><li>Select source unit (current location)</li><li>Select destination unit (new location)</li><li>Click "Transfer"</li><li>Confirm the transfer</li><li>All computers, routers, and devices will be moved</li></ol>
+<h3>Important Notes</h3>
+<ul><li>This action cannot be undone</li><li>Device records will be updated with new unit code</li></ul>
+<h2>7.11 User Dashboard (user_dashboard.php)</h2>
+<h3>Access</h3>
+<ul><li>Automatic redirect after regular user login</li><li>Menu: Dashboard</li></ul>
+<h3>Features</h3>
+<ul><li>Welcome message with user name and office</li><li>Statistics cards:</li><li>Computers count</li><li>Routers count</li><li>Other Devices count</li><li>Quick links to device entry forms</li></ul>
+<h2>7.12 Unit Details Page (home.php)</h2>
+<h3>Access</h3>
+<ul><li>Menu: Unit Details</li></ul>
+<h3>Purpose</h3>
+<p>Enter and manage unit/office information</p>
+<h3>Fields</h3>
+<ul><li>Unit/Office (auto-filled from login)</li><li>District</li><li>Address</li><li>Email</li><li>Phone No</li><li>Focal Officer Name</li><li>Mobile No</li></ul>
+<h3>Adding/Updating Details</h3>
+<ol><li>Fill in unit information</li><li>Click "Save" button</li><li>Success message will appear</li><li>Data is saved to tblunitdetail table</li></ol>
+<h2>7.13 Computer Entry (comp_detail.php)</h2>
+<h3>Access</h3>
+<ul><li>Menu: Computer Entry</li></ul>
+<h3>Purpose</h3>
+<p>Add new computer inventory to your unit</p>
+<h3>Fields to Fill</h3>
+<ul><li>Computer Type: Desktop/Laptop</li><li>Department: Select or enter new</li><li>Device Owner: Name of person</li><li>OS Edition: Windows version</li><li>Processor: CPU details</li><li>Memory: RAM size</li><li>System Type: 32-bit/64-bit</li><li>Computer Name: Network name</li><li>Domain/Workgroup: Network domain</li><li>Activation Status: Activated/Not Activated</li><li>MAC Address: Network adapter MAC</li><li>IP Address: IPv4 address</li><li>Connection Type: Internet connection type</li><li>Services: Internet services</li><li>Antivirus: Antivirus software</li><li>Office Package: MS Office/LibreOffice</li><li>Internet Browser: Select installed browsers</li><li>Other Software: Additional software</li><li>Remarks: Any notes</li></ul>
+<h3>Adding Computer</h3>
+<ol><li>Fill in all required fields</li><li>Click "Save" to save and return to list</li><li>Click "Add Another" to save and add more</li></ol>
+<h3>Editing Computer</h3>
+<ol><li>Find computer in the table below</li><li>Click edit icon</li><li>Modify details</li><li>Save changes</li></ol>
+<h3>Deleting Computer</h3>
+<ol><li>Find computer in the table</li><li>Click delete icon</li><li>Confirm deletion</li></ol>
+<h2>7.14 Router/Network Device Entry (device_detail.php)</h2>
+<h3>Access</h3>
+<ul><li>Menu: Router Entry</li></ul>
+<h3>Purpose</h3>
+<p>Add router and networking devices</p>
+<h3>Fields</h3>
+<ul><li>Device Location: Where device is placed</li><li>Device Owner: Responsible person</li><li>Device Type: Router/Switch/Modem</li><li>Media Type: Connection type</li><li>ISP: Internet Service Provider</li><li>Router MAC: MAC address</li><li>Router IP: IP address</li><li>Remarks: Additional notes</li></ul>
+<h3>Adding Device</h3>
+<ol><li>Fill in device details</li><li>Click "Save" button</li><li>Device is added to your unit</li></ol>
+<h2>7.15 Other Devices Entry (other_devices.php)</h2>
+<h3>Access</h3>
+<ul><li>Menu: Other Devices</li></ul>
+<h3>Purpose</h3>
+<p>Add mobile phones, tablets, and other devices</p>
+<h3>Fields</h3>
+<ul><li>Device Type: Phone/Tablet/etc.</li><li>Company/Brand: Manufacturer</li><li>SIM 1: First SIM number</li><li>Model No: Device model</li><li>Mobile No: Contact number</li><li>IMEI 1: IMEI number</li><li>MAC Address: Network address</li><li>Remarks: Notes</li></ul>
+<h3>Adding Device</h3>
+<ol><li>Fill in device information</li><li>Click "Save" or "Add Another Device"</li><li>Device added to inventory</li></ol>
+<h2>7.16 Profile Page (profile.php)</h2>
+<h3>Access</h3>
+<ul><li>Menu: Profile (top right corner)</li></ul>
+<h3>Features</h3>
+<ul><li>View user information:</li><li>Username</li><li>Full Name (English & Nepali)</li><li>Personal Number</li><li>Rank</li><li>Assigned Office</li><li>Account Status</li><li>Change Password</li></ul>
+<h3>Changing Password</h3>
+<ol><li>Enter current password</li><li>Enter new password</li><li>Confirm new password</li><li>Click "Update Password"</li><li>Password is updated successfully</li></ol>
+<hr>
+<h1>8. Troubleshooting</h1>
+<h2>8.1 Common Issues and Solutions</h2>
+<h3>Issue: "Cannot connect to database"</h3>
+<p><b>Solution:</b></p>
+<ol><li>Check MySQL service is running</li><li>Verify database name in config.php</li><li>Check username and password</li><li>Ensure database is created with correct name</li></ol>
+<h3>Issue: "Access denied" error</h3>
+<p><b>Solution:</b></p>
+<ol><li>Check user permissions in database</li><li>Verify session variables are set correctly</li><li>Clear browser cache and cookies</li><li>Try logging in again</li></ol>
+<h3>Issue: "User type not recognized"</h3>
+<p><b>Solution:</b></p>
+<ol><li>Check user<i>type</i>id in tbl_user table</li><li>Ensure user has correct role assigned</li><li>Contact admin to verify permissions</li></ol>
+<h3>Issue: "Session expired" message</h3>
+<p><b>Solution:</b></p>
+<ol><li>Increase session timeout in PHP settings</li><li>Check browser cookie settings</li><li>Ensure PHP session is properly configured</li></ol>
+<h3>Issue: "Page not found" (404)</h3>
+<p><b>Solution:</b></p>
+<ol><li>Check URL parameter is correct</li><li>Ensure file exists in correct location</li><li>Check .htaccess configuration (if using Apache)</li></ol>
+<h3>Issue: DataTables not loading</h3>
+<p><b>Solution:</b></p>
+<ol><li>Check internet connection (CDN resources)</li><li>Verify jQuery is loaded</li><li>Check browser console for JavaScript errors</li></ol>
+<h3>Issue: Excel export not working</h3>
+<p><b>Solution:</b></p>
+<ol><li>Enable pop-ups in browser</li><li>Check SheetJS library is loading</li><li>Verify JavaScript is enabled</li></ol>
+<h3>Issue: Cannot add/edit/delete devices</h3>
+<p><b>Solution:</b></p>
+<ol><li>Check user session is active</li><li>Verify user has appropriate permissions</li><li>Check database connection</li><li>Look for validation errors</li></ol>
+<h3>Issue: Unicode/Nepali text not displaying</h3>
+<p><b>Solution:</b></p>
+<ol><li>Check database charset is utf8mb4</li><li>Verify HTML meta charset is UTF-8</li><li>Check PHP connection charset</li></ol>
+<h3>Issue: Password not working</h3>
+<p><b>Solution:</b></p>
+<ol><li>Use "Forgot Password" feature if available</li><li>Contact admin to reset password</li><li>Admin can manually update password hash in database</li></ol>
+<h2>8.2 Security Considerations</h2>
+<ol><li><b>Change default passwords regularly</b></li><li><b>Keep software updated</b></li><li><b>Use HTTPS in production</b></li><li><b>Implement proper input validation</b></li><li><b>Protect against SQL injection</b> (system uses prepared statements where applicable)</li><li><b>Regular database backups</b></li></ol>
+<h2>8.3 Getting Help</h2>
+<p>For additional support:</p>
+<ol><li>Check the in-app User Guide</li><li>Contact system administrator</li><li>Refer to error logs in server logs directory</li></ol>
+<hr>
+<h1>Appendix A: Keyboard Shortcuts</h1>
+<table class='table'><tr><th>Action</th><th>Shortcut</th></tr><tr><td>Save Form</td><td>Ctrl + S</td></tr><tr><td>Refresh Page</td><td>F5</td></tr><tr><td>Back</td><td>Alt + Left Arrow</td></tr><tr><td>Forward</td><td>Alt + Right Arrow</td></tr></table>
+<hr>
+<h1>Appendix B: Default Reference Data</h1>
+<p>The system comes with pre-populated reference data:</p>
+<h3>Operating Systems</h3>
+<ul><li>Windows 11, Windows 10, Windows 8.1, Windows 7</li><li>Windows Server 2022, 2019, 2016</li><li>Ubuntu, Fedora, CentOS</li><li>macOS</li></ul>
+<h3>Antivirus Software</h3>
+<ul><li>Windows Defender</li><li>Norton, McAfee, Kaspersky</li><li>Quick Heal, ESET</li><li>Bitdefender</li></ul>
+<h3>Connection Types</h3>
+<ul><li>Optical Fiber, FTTH</li><li>ADSL, VSAT</li><li>Cable Network</li><li>Ethernet (Army Net)</li></ul>
+<h3>Browser</h3>
+<ul><li>Google Chrome</li><li>Mozilla Firefox</li><li>Microsoft Edge</li><li>Opera</li></ul>
+<hr>
+<h1>Appendix C: Version Information</h1>
+<ul><li><b>System Version</b>: 1.0</li><li><b>Documentation Version</b>: 1.0</li><li><b>Last Updated</b>: March 2026</li></ul>
+<hr>
+<p><i>End of Documentation</i></p>
+
+    </div>
+</body>
+</html>
